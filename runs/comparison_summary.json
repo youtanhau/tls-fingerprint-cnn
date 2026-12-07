@@ -1,0 +1,323 @@
+{
+  "device": "cpu",
+  "dataset_info": {
+    "samples_per_class": 180,
+    "num_classes": 6,
+    "total_flows_per_archive": 1080,
+    "split_sizes": {
+      "train": 756,
+      "val": 162,
+      "test": 162
+    },
+    "seq_len": 128
+  },
+  "adaptive_padding_experiment": {
+    "unpadded_baseline": {
+      "accuracy": 100.0,
+      "macro_f1": 100.0,
+      "mean_flow_bytes": 15253.0,
+      "per_class": {
+        "json_probe": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        },
+        "static_asset": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        },
+        "chunked_stream": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        },
+        "large_download": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        },
+        "high_freq_rpc": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        },
+        "mixed_multipart": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        }
+      }
+    },
+    "direct_cross_eval_unpadded_on_padded": {
+      "accuracy": 27.78,
+      "macro_f1": 18.35,
+      "mean_flow_bytes": 30673.5,
+      "per_class": {
+        "json_probe": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 27
+        },
+        "static_asset": {
+          "precision": 18.75,
+          "recall": 11.11,
+          "f1": 13.95,
+          "support": 27
+        },
+        "chunked_stream": {
+          "precision": 30.0,
+          "recall": 11.11,
+          "f1": 16.22,
+          "support": 27
+        },
+        "large_download": {
+          "precision": 27.84,
+          "recall": 100.0,
+          "f1": 43.55,
+          "support": 27
+        },
+        "high_freq_rpc": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 27
+        },
+        "mixed_multipart": {
+          "precision": 30.77,
+          "recall": 44.44,
+          "f1": 36.36,
+          "support": 27
+        }
+      }
+    },
+    "adaptive_retrained_padded_on_padded": {
+      "accuracy": 86.42,
+      "macro_f1": 86.49,
+      "mean_flow_bytes": 30673.5,
+      "per_class": {
+        "json_probe": {
+          "precision": 60.0,
+          "recall": 55.56,
+          "f1": 57.69,
+          "support": 27
+        },
+        "static_asset": {
+          "precision": 60.0,
+          "recall": 66.67,
+          "f1": 63.16,
+          "support": 27
+        },
+        "chunked_stream": {
+          "precision": 100.0,
+          "recall": 96.3,
+          "f1": 98.11,
+          "support": 27
+        },
+        "large_download": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        },
+        "high_freq_rpc": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        },
+        "mixed_multipart": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        }
+      }
+    },
+    "comparison_deltas": {
+      "direct_defense_acc_drop_pp": 72.22,
+      "direct_defense_f1_drop_pp": 81.65,
+      "adaptive_recovery_acc_gain_pp": 58.64,
+      "adaptive_recovery_f1_gain_pp": 68.15,
+      "residual_defense_acc_drop_vs_unpadded_pp": 13.58,
+      "residual_defense_f1_drop_vs_unpadded_pp": 13.51
+    }
+  },
+  "feature_mode_and_inference_overhead": {
+    "signed_len_1ch": {
+      "accuracy": 100.0,
+      "macro_f1": 100.0,
+      "mean_flow_bytes": 15253.0,
+      "per_class": {
+        "json_probe": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        },
+        "static_asset": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        },
+        "chunked_stream": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        },
+        "large_download": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        },
+        "high_freq_rpc": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        },
+        "mixed_multipart": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        }
+      },
+      "direct_on_padded_accuracy": 27.78,
+      "trainable_params": 143686,
+      "batch32_ms_mean": 6.3829,
+      "batch32_ms_std": 0.7998,
+      "amortized_per_sample_ms": 0.19946,
+      "single_sample_b1_ms_mean": 1.9421,
+      "single_sample_b1_ms_std": 0.2178
+    },
+    "len_iat_2ch": {
+      "accuracy": 99.38,
+      "macro_f1": 99.38,
+      "mean_flow_bytes": 15253.0,
+      "per_class": {
+        "json_probe": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        },
+        "static_asset": {
+          "precision": 96.43,
+          "recall": 100.0,
+          "f1": 98.18,
+          "support": 27
+        },
+        "chunked_stream": {
+          "precision": 100.0,
+          "recall": 96.3,
+          "f1": 98.11,
+          "support": 27
+        },
+        "large_download": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        },
+        "high_freq_rpc": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        },
+        "mixed_multipart": {
+          "precision": 100.0,
+          "recall": 100.0,
+          "f1": 100.0,
+          "support": 27
+        }
+      },
+      "direct_on_padded_accuracy": 27.78,
+      "trainable_params": 144134,
+      "batch32_ms_mean": 6.1278,
+      "batch32_ms_std": 0.6751,
+      "amortized_per_sample_ms": 0.19149,
+      "single_sample_b1_ms_mean": 1.8499,
+      "single_sample_b1_ms_std": 0.2829
+    }
+  },
+  "bandwidth_overhead": {
+    "unpadded_mean_flow_bytes": 15253.0,
+    "padded_mean_flow_bytes": 30673.5,
+    "delta_bytes_per_flow": 15420.5,
+    "overhead_pct": 101.1,
+    "per_class_traffic": [
+      {
+        "class_id": 0,
+        "label": "json_probe",
+        "unpadded_avg_bytes": 2981.4,
+        "padded_avg_bytes": 17491.0,
+        "delta_bytes": 14509.5,
+        "overhead_pct": 486.66,
+        "unpadded_avg_pkts": 14.0,
+        "padded_avg_pkts": 25.1
+      },
+      {
+        "class_id": 1,
+        "label": "static_asset",
+        "unpadded_avg_bytes": 11523.6,
+        "padded_avg_bytes": 24230.9,
+        "delta_bytes": 12707.3,
+        "overhead_pct": 110.27,
+        "unpadded_avg_pkts": 19.4,
+        "padded_avg_pkts": 29.7
+      },
+      {
+        "class_id": 2,
+        "label": "chunked_stream",
+        "unpadded_avg_bytes": 7707.3,
+        "padded_avg_bytes": 25485.3,
+        "delta_bytes": 17778.0,
+        "overhead_pct": 230.66,
+        "unpadded_avg_pkts": 22.0,
+        "padded_avg_pkts": 33.5
+      },
+      {
+        "class_id": 3,
+        "label": "large_download",
+        "unpadded_avg_bytes": 44005.5,
+        "padded_avg_bytes": 53970.6,
+        "delta_bytes": 9965.2,
+        "overhead_pct": 22.65,
+        "unpadded_avg_pkts": 43.2,
+        "padded_avg_pkts": 51.0
+      },
+      {
+        "class_id": 4,
+        "label": "high_freq_rpc",
+        "unpadded_avg_bytes": 7154.9,
+        "padded_avg_bytes": 27083.5,
+        "delta_bytes": 19928.6,
+        "overhead_pct": 278.53,
+        "unpadded_avg_pkts": 31.1,
+        "padded_avg_pkts": 50.9
+      },
+      {
+        "class_id": 5,
+        "label": "mixed_multipart",
+        "unpadded_avg_bytes": 18145.2,
+        "padded_avg_bytes": 35779.5,
+        "delta_bytes": 17634.3,
+        "overhead_pct": 97.18,
+        "unpadded_avg_pkts": 28.1,
+        "padded_avg_pkts": 43.1
+      }
+    ]
+  }
+}
