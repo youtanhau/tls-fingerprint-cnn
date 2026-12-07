@@ -129,12 +129,3 @@ python evaluate.py `
   --summary-dir runs
 ```
 
----
-
-### 5. 导出 Word 学术实验报告（可选）
-
-若修改了 `report_tls_fingerprint.md`，可执行以下命令一键重新生成含标准三线表、高清透明公式块与内嵌图题的 `.docx` 报告：
-
-```powershell
-python convert_to_docx.py
-```
