@@ -20,6 +20,14 @@ tls_fingerprint_cnn/
 ├── report_tls_fingerprint.docx   # 《高级网络安全》课程实验完整学术报告（Word 排版成品）
 ├── certs/                        # 自动生成并复用的本地 RSA-2048 自签名证书 (server.crt / server.key，已被 git 忽略)
 ├── data/                         # 采集生成的压缩流量序列数据集 (unpadded.npz / padded.npz)
+├── docs/
+│   └── review_critique.md        # 答辩前只读审查报告（证据核对、分级质疑点与 12 题高频 Q&A）
+├── scripts/
+│   ├── generate_report_figures.py # 自动检测中文字体，一键批量生成 300 DPI 高清图表至 reports/figures/
+│   └── build_report_docx.py      # 基于真实汇总数据与高清图自动构建 Word 课程报告初稿
+├── reports/
+│   ├── figures/                  # 批量生成的 300 DPI 中文学术 PNG 图表
+│   └── TLS1.3_加密流量指纹识别课程报告_初稿.docx  # 含局限性批判与高清图表的 Word 课程报告初稿
 └── runs/                         # 训练与评估实验产物
     ├── unpadded/                 # 无填充基线模型 (signed_len)：best_model.pt、training_curve.png、confusion_matrix.png
     ├── unpadded_len_iat/         # 无填充双通道模型 (len_iat)：best_model.pt、training_curve.png、confusion_matrix.png
@@ -46,7 +54,7 @@ tls_fingerprint_cnn/
 兼容 Python `3.10+`，无独立显卡亦可直接使用 CPU 快速完成全部采集、训练与评估：
 
 ```powershell
-cd C:\Users\youtanhau\.gemini\antigravity\scratch\tls_fingerprint_cnn
+cd tls_fingerprint_cnn
 
 # 1. 创建并激活虚拟环境（Windows PowerShell）
 python -m venv .venv
@@ -128,4 +136,23 @@ python evaluate.py `
   --save-dir runs/adaptive_padded `
   --summary-dir runs
 ```
+
+---
+
+## 四、高清图表与课程报告初稿复现
+
+基于已有的真实评估汇总（`runs/comparison_summary.json`）与本地检查点/测试集，可通过以下两条只读脚本重新生成全部 300 DPI 中文学术图表与 Word 课程报告初稿（不触发任何模型重训或业务代码改动）：
+
+```powershell
+# 1. 批量生成 300 DPI 高清中文图表（输出至 reports/figures/）
+python scripts/generate_report_figures.py
+
+# 2. 生成 Word 课程报告初稿（输出至 reports/TLS1.3_加密流量指纹识别课程报告_初稿.docx）
+python scripts/build_report_docx.py
+```
+
+**预期输出路径**：
+- `reports/figures/`：`fig1_system_pipeline.png`、`fig2_attack_defense_overview.png`、`fig3_feature_ablation_overhead.png`、`fig4_confusion_matrices.png`（本地存在 `.npz`/`.pt` 时生成，否则自动打印缺失提示并跳过）、`fig5_bandwidth_overhead.png`
+- `reports/TLS1.3_加密流量指纹识别课程报告_初稿.docx`
+
 
