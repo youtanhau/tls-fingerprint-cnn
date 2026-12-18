@@ -386,6 +386,8 @@ $$P_c = \frac{{m_{{c,c}}}}{{\sum_{{i=0}}^{{K-1}} m_{{i,c}}}}, \qquad R_c = \frac
 
 ## 8. 附录：核心代码结构与一键复现说明
 
+本项目完整源代码、数据采集与训练评估脚本、实验对比汇总及图表/报告自动构建脚本均托管于 GitHub 仓库：https://github.com/youtanhau/tls-fingerprint-cnn 。
+
 ### 8.1 仓库核心模块职责对照
 
 表 7  项目核心脚本文件与功能职责对照表
@@ -405,6 +407,10 @@ $$P_c = \frac{{m_{{c,c}}}}{{\sum_{{i=0}}^{{K-1}} m_{{i,c}}}}, \qquad R_c = \frac
 在项目根目录下激活虚拟环境后，按顺序执行以下命令即可完整复现数据采集、模型训练、攻防评估、300 DPI 图表生成与本 Word 报告构建：
 
 ```powershell
+# 0. 获取源代码
+git clone https://github.com/youtanhau/tls-fingerprint-cnn.git
+cd tls-fingerprint-cnn
+
 # 1. 安装依赖（Python 3.10+）
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
