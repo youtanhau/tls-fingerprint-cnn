@@ -150,7 +150,7 @@ def build_report_markdown_source(summary: dict) -> str:
 
 ## 1. 摘要与关键词
 
-**摘要**：现代传输层安全协议（TLS 1.3）通过对握手扩展、服务端证书及应用层载荷实施全加密，显著提升了网络通信的内容机密性，但加密记录层的帧长序列、传输方向与包间到达时间间隔（IAT）仍构成可被被动窃听者利用的侧信道泄漏面。为定量刻画深度学习流量指纹攻击与随机填充防御之间的攻防博弈关系，本文构建了一套零外部网络依赖的本地可控 HTTPS 靶场与透明旁路记录提取系统，涵盖 6 类具有不同交互状态机特征的加密业务接口（每类采集 `{ds['samples_per_class']}` 条独立流，单集共 `{ds['total_flows_per_archive']:,}` 条），设计并实现了三层多尺度一维卷积神经网络 `TrafficCNN1D`。在固定随机种子 `seed=42` 的分层独立测试集（`N={ds['split_sizes']['test']}`，每类 `27` 条）上的实测结果表明：（1）在无填充条件下，单通道有向对数包长模型（`signed_len`，`{s1['trainable_params']:,}` 参数）测试集准确率与 Macro-F1 均达到 `{base['accuracy']:.2f}%`（95% Clopper-Pearson 二项置信下界为 `97.75%`），引入归一化时间间隔的双通道模型（`len_iat`，`{s2['trainable_params']:,}` 参数）取得统计等价的 `{s2['accuracy']:.2f}%` 准确率（`161/162`），且 CPU 单批（`B=32`）前向推理延迟仅为 `{s1['batch32_ms_mean']:.2f} ms` 至 `{s2['batch32_ms_mean']:.2f} ms`；（2）服务端开启多尺度随机响应填充与随机分片微抖动防御（`--padding`）后，平均单流传输字节由 `{bw['unpadded_mean_flow_bytes']:,.1f} B` 增至 `{bw['padded_mean_flow_bytes']:,.1f} B`（带宽开销 `+{bw['overhead_pct']:.2f}%`），可使未重训静态模型的准确率骤降至 `{direct['accuracy']:.2f}%`（下降 `{deltas['direct_defense_acc_drop_pp']:.2f}` 个百分点）；（3）面对在填充后流量上重新训练的自适应对手，模型准确率回升至 `{adapt['accuracy']:.2f}%`（Macro-F1 `{adapt['macro_f1']:.2f}%`），其中具备多轮客户端出站请求骨架的接口被完全重识别，仅同属单轮 GET 状态机的 `json_probe`（F1 `{adapt['per_class']['json_probe']['f1']:.2f}%`）与 `static_asset`（F1 `{adapt['per_class']['static_asset']['f1']:.2f}%`）因响应体积分布高度重叠而保留显著混淆。本文最后从探针记录定界与网卡 TCP 抓包语义偏差、参数样本比（`190.06:1`）、串行采集时间窗口耦合及 HTTP/2·HTTP/3 多路复用缺失等维度对实验局限性进行了严格批判，并提出基于协议层记录对齐与双向虚设帧的改进方向。
+**摘要**：现代传输层安全协议（TLS 1.3）通过对握手扩展、服务端证书及应用层载荷实施全加密，显著提升了网络通信的内容机密性，但加密记录层的帧长序列、传输方向与包间到达时间间隔（IAT）仍构成可被被动窃听者利用的侧信道泄漏面。为定量刻画深度学习流量指纹攻击与随机填充防御之间的攻防博弈关系，本文构建了一套零外部网络依赖的本地可控 HTTPS 靶场与透明旁路记录提取系统，涵盖 6 类具有不同交互状态机特征的加密业务接口（每类采集 `{ds['samples_per_class']}` 条独立流，单集共 `{ds['total_flows_per_archive']:,}` 条），设计并实现了三层多尺度一维卷积神经网络 `TrafficCNN1D`。在固定随机种子 `seed=42` 的分层独立测试集（`N={ds['split_sizes']['test']}`，每类 `27` 条）上的实测结果表明：（1）在无填充条件下，单通道有向对数包长模型（`signed_len`，`{s1['trainable_params']:,}` 参数）测试集准确率与 Macro-F1 均达到 `{base['accuracy']:.2f}%`（95% Clopper-Pearson 二项置信下界为 `97.75%`），引入归一化时间间隔的双通道模型（`len_iat`，`{s2['trainable_params']:,}` 参数）取得统计等价的 `{s2['accuracy']:.2f}%` 准确率（`161/162`），且 CPU 单批（`B=32`）前向推理延迟分别为 `{s1['batch32_ms_mean']:.2f} ms` 与 `{s2['batch32_ms_mean']:.2f} ms`；（2）服务端开启多尺度随机响应填充与随机分片微抖动防御（`--padding`）后，平均单流传输字节由 `{bw['unpadded_mean_flow_bytes']:,.1f} B` 增至 `{bw['padded_mean_flow_bytes']:,.1f} B`（带宽开销 `+{bw['overhead_pct']:.2f}%`），可使未重训静态模型的准确率骤降至 `{direct['accuracy']:.2f}%`（下降 `{deltas['direct_defense_acc_drop_pp']:.2f}` 个百分点）；（3）面对在填充后流量上重新训练的自适应对手，模型准确率回升至 `{adapt['accuracy']:.2f}%`（Macro-F1 `{adapt['macro_f1']:.2f}%`），其中具备多轮客户端出站请求骨架的接口被完全重识别，仅同属单轮 GET 状态机的 `json_probe`（F1 `{adapt['per_class']['json_probe']['f1']:.2f}%`）与 `static_asset`（F1 `{adapt['per_class']['static_asset']['f1']:.2f}%`）因响应体积分布高度重叠而保留显著混淆。本文最后从探针记录定界与网卡 TCP 抓包语义偏差、参数样本比（`190.06:1`）、串行采集时间窗口耦合及 HTTP/2·HTTP/3 多路复用缺失等维度对实验局限性进行了严格批判，并提出基于协议层记录对齐与双向虚设帧的改进方向。
 
 **关键词**：TLS 1.3；加密流量指纹识别；一维卷积神经网络；侧信道分析；随机响应填充；自适应对手评估
 
@@ -289,6 +289,8 @@ $$P_c = \frac{{m_{{c,c}}}}{{\sum_{{i=0}}^{{K-1}} m_{{i,c}}}}, \qquad R_c = \frac
 | `high_freq_rpc` (P / R / F1) | {fmt_prf(base, 'high_freq_rpc')} | {fmt_prf(direct, 'high_freq_rpc')} | {fmt_prf(adapt, 'high_freq_rpc')} | 凭多轮负向请求包骨架 27/27 完全恢复 |
 | `mixed_multipart` (P / R / F1) | {fmt_prf(base, 'mixed_multipart')} | {fmt_prf(direct, 'mixed_multipart')} | {fmt_prf(adapt, 'mixed_multipart')} | 凭两阶段上传与确认帧结构 27/27 完全恢复 |
 
+注：表内演化差值（如 Macro-F1 的 `+68.15 pp`）系由未舍入原始浮点值求差后再四舍五入，与表内两位小数直接相减可能存在 `±0.01 pp` 差异。
+
 围绕表 4 与图 3 的混淆矩阵转移路径，可以得出三层递进的因果结论：
 1. **无填充基线的高可分性与统计置信区间**：在未设防受控靶场中，单通道 `TrafficCNN1D` 实现了 `162/162`（`100.00%`）零误判（见图 3(a) 对角线）。需客观指出，在测试集容量 $N=162$ 下，`162/162` 对应的 95% Clopper-Pearson 精确二项置信区间为 `[97.75%, 100.00%]`（单类 `27/27` 对应 `[87.23%, 100.00%]`），这证明在无背景混叠的单连接条件下，TLS 1.3 记录层长度与方向足以高度暴露业务类别。
 2. **非自适应对手为何退化至 `27.78%`**：基线模型高度依赖入站总体积与连续满 MSS 包数划分决策边界。开启 `--padding` 后，短流体积大幅膨胀，如图 3(b) 所示：`json_probe` 有 `13` 条被判为 `static_asset`、`11` 条被判为 `large_download`（召回率 `0.00%`）；`static_asset`（`20/27`）与 `chunked_stream`（`24/27`）大比例越过下载体积阈值涌入 `large_download` 列（致使其精确率跌至 `27.84%`）；而 `high_freq_rpc` 因每轮短响应被填充数 KB，全部 `27` 条样本整体漂移并被误判为 `mixed_multipart`。这表明多尺度随机响应填充能有效击穿静态离线训练的指纹分类器。
@@ -344,11 +346,11 @@ $$P_c = \frac{{m_{{c,c}}}}{{\sum_{{i=0}}^{{K-1}} m_{{i,c}}}}, \qquad R_c = \frac
 
 在 `collector.py` 的 `_segment_tls_wire_bytes()`（第 `395–424` 行）中，探针先解析 5 字节 TLS 外层记录头定界出每一条独立 TLS 记录，再对单条长度超过 `1460 B` 的记录按 `ETHERNET_MSS = 1460` 切片。这一机制与真实物理网卡（`libpcap` / Wireshark）捕获的原始 TCP 报文段存在重要语义差异：TCP 是面向字节流的协议，真实服务端 OpenSSL 在握手阶段会将 `ServerHello (127 B) + CCS (6 B) + EncryptedExtensions (28 B) + Certificate (851 B) + CertificateVerify (286 B) + Finished (74 B)`（合计 `1,372 B < 1,460 B`）合并写入**同一个 TCP 报文段**发送，网卡抓包仅观察到 **1 个 `+1372 B` 的入站 TCP 包**，而本探针将其拆解记录为 **6 个独立的记录层事件**。因此，本文的 `X_len` 严格对应**“完成被动 TCP 流重组后的 TLS 记录层帧长（含超长记录 MSS 等效切片）”**，而非未经重组的网络层 IP 分组；若真实广域网发生跨段粘连、乱序重传且观察者未执行 TCP 流重组，直接套用该特征提取器会产生边界偏移。
 
-### 6.2 合成模板同质性、高参数样本比（`190.06:1`）与小测试集的“天花板幻觉”
+### 6.2 合成模板同质性、高参数样本比（单通道 `190.06:1`）与小测试集的“天花板幻觉”
 
 无填充基线取得 `100.00%` 准确率不应被外推为真实公网 TLS 指纹识别的普遍精度，原因在于：
 1. **合成业务类内方差受限**：`collector.py` 中 6 类接口由区间不重叠的均匀分布模板生成（如 `json_probe` 恒为数个指标的短 JSON，不存在真实 REST API 从百字节错误码到兆字节分页列表的宽谱跨度）；
-2. **高参数样本比与小样本测试分辨率**：`TrafficCNN1D` 拥有 `143,686`（单通道）至 `144,134`（双通道）个可训练参数，而训练集仅 `756` 条样本，参数与训练样本比达 **190.06:1**；独立测试集每类仅 `27` 条样本（单样本权重占单类召回率的 `3.70%`、总体准确率的 `0.62%`）；
+2. **高参数样本比与小样本测试分辨率**：`TrafficCNN1D` 拥有 `143,686`（单通道 `signed_len`）至 `144,134`（双通道 `len_iat`）个可训练参数，而训练集仅 `756` 条样本，单通道 `signed_len` 的参数与训练样本比达 **190.06:1**（`143,686 / 756`），双通道 `len_iat` 为 **190.65:1**（`144,134 / 756`）；独立测试集每类仅 `27` 条样本（单样本权重占单类召回率的 `3.70%`、总体准确率的 `0.62%`）；
 3. **特征与 `seq_len=128` 的隐式耦合**：由于平均有效记录仅 `26.3~38.9` 步，右侧 `60%~80%` 的补零位经过含可学习偏置 $\beta$ 的 `BatchNorm1d` 后变为非零常数背景并参与 `AdaptiveAvgPool1d(1)` 求均值，使模型权重与固定长度 `128` 强绑定（后续宜改进为基于有效掩码的 `Masked Average Pooling`）。
 
 ### 6.3 按类串行整块采集的时间窗口耦合与单一 `seed=42` 的双面性
@@ -399,8 +401,8 @@ $$P_c = \frac{{m_{{c,c}}}}{{\sum_{{i=0}}^{{K-1}} m_{{i,c}}}}, \qquad R_c = \frac
 | `model.py` | `80` | `TrafficCNN1D` 三层多尺度一维卷积（`k=7,5,3`）+ 双路全局池化（`Max+Avg`）网络定义及 `count_params()` 参数统计 |
 | `train.py` | `280` | CUDA/CPU 自动训练循环、`AdamW` + 余弦退火学习率调度、最优验证集检查点 `best_model.pt` 与 `training_curve.png` 保存 |
 | `evaluate.py` | `766` | 单集测试与双集攻防对比评估、混淆矩阵绘制、400 次 CPU 推理延迟基准及 `comparison_summary.json/.md` 导出 |
-| `scripts/generate_report_figures.py` | 新建 | 自动检测中文字体，只读读取真实评估记录与本地检查点，一键生成 `reports/figures/` 下全部 5 幅 300 DPI PNG 图表 |
-| `scripts/build_report_docx.py` | 新建 | 基于 `comparison_summary.json` 真实指标与 300 DPI 图表自动构建本 Word 课程报告初稿 |
+| `scripts/generate_report_figures.py` | `853` | 自动检测中文字体，只读读取真实评估记录与本地检查点，一键生成 `reports/figures/` 下全部 5 幅 300 DPI PNG 图表 |
+| `scripts/build_report_docx.py` | `833` | 基于 `comparison_summary.json` 真实指标与 300 DPI 图表自动构建本 Word 课程报告初稿 |
 
 ### 8.2 本地完整复现命令流
 
